@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Alzoz Fit">
+  <meta name="theme-color" content="#0c0a09">
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/69/69840.png">
+
+  <title>Alzoz Fit | Gym Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #0c0a09; --accent: #eab308; --neon: #22c55e; }
+    body { font-family: 'Cairo', sans-serif; background-color: var(--primary); color: #fafaf9; margin: 0; padding: 0; overflow-x: hidden; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
+    .gym-gradient { background: linear-gradient(135deg, rgba(12, 10, 9, 0.95) 0%, rgba(28, 25, 23, 0.98) 100%), url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; background-attachment: fixed; }
+    .splash-animate { animation: pulse-border 2s infinite; }
+    @keyframes pulse-border { 0% { border-color: rgba(234, 179, 8, 0.3); } 50% { border-color: rgba(234, 179, 8, 1); } 100% { border-color: rgba(234, 179, 8, 0.3); } }
+    @media print { .no-print { display: none !important; } .print-only { display: block !important; } body { background: white !important; color: black !important; } .gym-gradient { background: none !important; } }
+    .print-only { display: none; }
+    ::-webkit-scrollbar { width: 0px; background: transparent; }
+    * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    input, textarea { -webkit-user-select: text; user-select: text; }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="gym-gradient min-h-screen">
+  <div id="root"></div>
+  <script type="module" src="./index.tsx"></script>
+  <script>
+    // منطق تسجيل الـ Service Worker المعدل
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        // نتحقق من النطاق (Hostname)
+        const host = window.location.hostname;
+        const isDevelopmentPreview = host.includes('usercontent.goog') || host.includes('ai.studio') || host.includes('localhost') || host === '127.0.0.1';
+        
+        // إذا كنا على GitHub Pages أو نطاق حقيقي، نقوم بالتسجيل
+        // وإلا نقوم بالتسجيل فقط إذا لم يكن هناك تعارض محتمل
+        try {
+          // استخدام مسار نسبي بسيط جداً
+          navigator.serviceWorker.register('sw.js', { scope: './' })
+            .then(reg => console.log('Alzoz Fit: PWA ready'))
+            .catch(err => {
+              // إذا كان الخطأ بسبب Origin، نتجاهله في الكونسول لراحة المستخدم
+              if (!err.message.includes('origin')) {
+                console.warn('PWA Registration Status:', err.message);
+              }
+            });
+        } catch (e) {
+          // صمت اختياري في بيئة المعاينة
+        }
+      });
+    }
+  </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

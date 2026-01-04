@@ -1,0 +1,15 @@
+
+{
+  "name": "Alzoz Fit",
+  "description": "نظام الإدارة المتكامل للصالات الرياضية - نسخة الموبايل الاحترافية",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "androidPermissions": [
+    "android.permission.CAMERA",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.INTERNET"
+  ]
+}
